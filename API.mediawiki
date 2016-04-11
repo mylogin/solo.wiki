@@ -1,0 +1,176 @@
+<p>При загрузке системы создается базовый объект, доступ к которому можно получить с помощью функции <i>i();</i> Она возвращает созданный объект по ссылке. Другим способом сослаться на этот объект является использование статической переменной базового класса <i>i::$i;</i></p>
+<h2>Переменные</h2>
+<pre>public static $i;</pre>
+
+<h2>Методы</h2>
+
+<h3>create_url</h3>
+<pre>
+/**
+ * Создает url, формируя его в соответствии с параметрами
+ * @param mixed $construct создать url на основе адреса текущей страницы, или взять из аргумента
+ * @param array $param параметры
+ * @return string
+ */
+public function create_url($construct = true, $param = array())
+</pre>
+<h4>Примеры:</h4>
+<pre>
+i()->create_url('http://test.loc/?a=1', array('query' => array('b' => 2))); // http://test.loc/?b=2
+i()->create_url('http://test.loc/?a=1&b=2', array('query_del' => array('b'))); // http://test.loc/?a=1
+i()->create_url('http://test.loc/?a=1', array('query_add' => array('b' => 2))); // http://test.loc/?a=1&b=2
+i()->create_url('http://test.loc/?a=1&b=2', array('query_only' => array('a'))); // http://test.loc/?a=1
+i()->create_url('http://test.loc/a', array('path' => array('b', 'c'))); // http://test.loc/b/c
+i()->create_url('http://test.loc/a/?a=1', array('only' => array('scheme', 'host', 'query'))); // http://test.loc/?a=1
+</pre>
+
+<h3>directory_map</h3>
+<pre>
+/**
+ * Создает карту директории
+ * @param mixed $source_dir директория
+ * @param array $plain возвращать ли список в виде одномерного массива или вложенного
+ * @return string
+ */
+public function directory_map($source_dir, $plain = true)
+</pre>
+
+<h3>redirect</h3>
+<pre>
+/**
+ * Редирект на указанный адрес и выход из скрипта
+ * @param string $uri адрес
+ * @param int $http_response_code код ответа
+ * @return void
+ */
+public function redirect($uri = '', $http_response_code = 302)
+</pre>
+
+<h3>user->access</h3>
+<pre>
+/**
+ * Возвращает true если у пользователя есть доступ к разделу
+ * @param int $id id раздела
+ * @return bool
+ */	
+function access($id)
+</pre>
+
+<h2>Методы и переменные для работы с елементами роутинга</h2>
+<p>Каждый раздел или страница сайта хранятся в единой базе, при запросе страницы в базе ищется соответствующее совпадение со строкой роутинга. В строка базе данных и во время выполнения скрипта храняться для удобства в разном виде.</p>
+<p></p>
+
+<h3>string_to_way</h3>
+<pre>
+/**
+ * Возвращает строку роутинга как массив
+ * @param string $s строка роутинга
+ * @return array
+ */
+public function string_to_way($s)
+</pre>
+
+<h3>way_to_string</h3>
+<pre>
+/**
+ * Возвращает массив как строку роутинга
+ * @param array $r массив
+ * @return string
+ */
+public function way_to_string($s)
+</pre>
+
+<h3>query_string_to_way</h3>
+<pre>
+/**
+ * Возвращает url как массив
+ * @param string $s url
+ * @return array
+ */
+public function query_string_to_way($s)
+</pre>
+
+<h3>tree_item</h3>
+<pre>
+/**
+ * Возвращает элемент страктуры
+ * @param int $id id элемента структуры
+ * @param bool $prototype брать ли значения из прототипа
+ * @return array
+ */
+public function tree_item($id, $prototype = true)
+</pre>
+
+<h4>Пример:</h4>
+<pre>
+i()->tree_item(175);
+array(
+	0 => array(
+		"id" => 175, // идентификатор
+		"way" => ",doc;api,,,", // строка роутинга без шаблона
+		"route" => NULL, // строка роутинга с шаблоном
+		"tag" => NULL, // имя метки, если это метка
+		"actions" => NULL, // действия
+		"template" => "view/main.php", // шаблон
+		"file" => NULL, // файл
+		"id_parent" => 0, // идентификатор родителя
+		"id_prototype" => 0, // идентификатор прототипа
+		"is_prototype" => 0, // если это прототип
+		"from_prototype" => "0000", // что наследовать от прототипа (по порядку: путь, действия, шаблон, файл)
+		"mod" => "user", // имя модуля этого элемента
+		"way_route" => ",doc;api,,,", // строка роутинга
+		"proto" => 0 // унаследовано ли от прототипа
+	),
+	"content" => array( // метка
+		"id" => 178,
+		"way" => NULL,
+		"route" => NULL,
+		"tag" => "content",
+		"actions" => NULL,
+		"template" => "view/pages/doc_api.php",
+		"file" => NULL,
+		"id_parent" => 175,
+		"id_prototype" => 0,
+		"is_prototype" => 0,
+		"from_prototype" => "0000",
+		"mod" => "user",
+		"way_route" => NULL,
+		"proto" => 0
+	)
+);
+</pre>
+
+<h3>route_string</h3>
+<pre>
+/**
+ * Возвращает строку роитинга в удобном для чтения виде
+ * @param string $s url
+ * @return array
+ */
+function route_string($v)
+</pre>
+<h4>Пример:</h4>
+<pre>
+$items = i()->tree_item(175);
+i()->route_string($items[0]); // Path: doc/api
+</pre>
+
+<h3>get_parents</h3>
+<pre>
+/**
+ * Возвращает массив родителей, сортируется начиная с ближнего родителя
+ * @param int $id id элемента
+ * @return array
+ */
+public function get_parents($id)
+</pre>
+
+<h3>get_children</h3>
+<pre>
+/**
+ * Возвращает массив дочерних элементов, сортируется начиная со старшего	 
+ * @param int $id id элемента
+ * @return array
+ */
+public function get_children($id)
+</pre>
