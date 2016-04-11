@@ -1,4 +1,4 @@
-<p>Приступим к созданию страницы (раздела) <b>http://adm.loc/page/about</b></p>
+<p>Приступим к созданию страницы (раздела) <b><nowiki>http://adm.loc/page/about</nowiki></b></p>
 <p>Перейдем в раздел <b>Структура</b> -> <b>Добавить раздел</b></p>
-<p>В подразделе <b>Маршрут</b>, добавим в <b>Path</b> строки: <b>page</b>, <b>about</b> что будет соответствовать адресу <b>http://adm.loc/page/about</b>.</p>
-<p>Сохраним страницу, она должна открываться по адресу <b>http://adm.loc/page/about</b></p>
+<p>В подразделе <b>Маршрут</b>, добавим в <b>Path</b> строки: <b>page</b>, <b>about</b> что будет соответствовать адресу <b><nowiki>http://adm.loc/page/about</nowiki></b>.</p>
+<p>Сохраним страницу, она должна открываться по адресу <b><nowiki>http://adm.loc/page/about</nowiki></b></p>
